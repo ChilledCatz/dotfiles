@@ -1,0 +1,337 @@
+/* --- GENERAL STYLES --- */
+
+* {
+  /* General taskbar font, I like maple mono ^-^*/
+  font-family: Maple Mono;
+  font-size: 14px;
+  padding: 0px;
+  background: transparent;
+}
+
+/* fucking looove this hack. 
+   linear gradient used to create angular backgrounds. 0.5% between color stops for anti-aliasing */
+
+/* first child of waybar left/right module sections */
+#cpu,
+#custom-weather {
+  padding: 0.25em 2em;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #282828 0.1%,  
+    #282828 87.5%, 
+    rgba(0,0,0,0) 88% 
+  );
+}
+
+/* last child of waybar left/right module sections. px used to make dynamic sizes not shift the whole thing */
+
+#workspaces,
+#custom-power {
+  padding: 0.25em 2em;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #282828 24px,  
+    #282828 99.5%, 
+    rgba(0,0,0,0) 100% 
+  );
+}
+
+/* the rest :P */
+#memory,
+#pulseaudio,
+#tray {
+  padding: 0.25em 2em 0.25em 2.5em;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #282828 24px,  
+    #282828 88%, 
+    rgba(0,0,0,0) 88.5% 
+  );
+}
+
+/* ok the clock / app launcher gets to be a special little gal */
+#clock {
+  padding: 0.25em 2em;
+  border-radius: 16px;
+  background-color: #282828;
+}
+
+#cpu,
+#memory,
+#network,
+#clock,
+#custom-menu,
+#custom-power,
+#custom-playerctl
+#tray,
+#workspaces,
+#custom-weather,
+#pulseaudio {
+  color: #ebdbb2;
+  transition-duration: 120ms;
+}
+
+tooltip {
+  background-color: #32302f;
+  border-color: #ebdbb2;
+}
+
+tooltip label {
+  padding: 0.25em 0.5em;
+}
+
+/* hover styles */
+
+#cpu:hover,
+#memory:hover,
+#clock:hover,
+#custom-power:hover,
+#custom-weather:hover,
+#pulseaudio:hover {
+  color: #8ec07c;
+  transition-duration: 120ms;
+}
+
+#clock:hover {
+  padding: 0.25em 2.5em;
+  background-color: #1d2021;
+}
+
+#custom-power:hover {
+  color: #fbf1c7;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #cc241d 24px,  
+    #cc241d 99.5%, 
+    rgba(0,0,0,0) 100% 
+  );
+}
+
+/* power button */
+
+#custom-power {
+  color: #282828;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #fb4934 24px,  
+    #fb4934 99.5%, 
+    rgba(0,0,0,0) 100% 
+  );
+}
+
+/* cpu/memory states */
+
+#memory.normal {
+  color: #282828;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #8ec07c 24px,  
+    #8ec07c 88%, 
+    rgba(0,0,0,0) 88.5% 
+  );
+}
+#cpu.normal {
+  color: #282828;
+  border-left-width: 4px;
+  border-left-color: #8ec07c;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #8ec07c 0.1%,  
+    #8ec07c 87.5%, 
+    rgba(0,0,0,0) 88% 
+  );
+}
+
+#memory.warning {
+  color: #282828;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #fabd2f 24px,  
+    #fabd2f 88%, 
+    rgba(0,0,0,0) 88.5% 
+  );
+}
+#cpu.warning {
+  color: #282828;
+  border-left-width: 4px;
+  border-left-color: #d79921;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #fabd2f 0.1%,  
+    #fabd2f 87.5%, 
+    rgba(0,0,0,0) 88% 
+  );
+}
+
+#memory.critical {
+  color: #282828;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #fb4934 24px,  
+    #fb4934 88%, 
+    rgba(0,0,0,0) 88.5% 
+  );
+}
+#cpu.critical {
+  color: #282828;
+  border-left-width: 4px;
+  border-left-color: #cc241d;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #fb4934 0.1%,  
+    #fb4934 87.5%, 
+    rgba(0,0,0,0) 88% 
+  );
+}
+
+/* cpu/memory hover states... yeah it's like that */
+
+#memory.normal:hover {
+  color: #ebdbb2;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #689d6a 24px,  
+    #689d6a 88%, 
+    rgba(0,0,0,0) 88.5% 
+  );
+}
+#cpu.normal:hover {
+  color: #ebdbb2;
+  border-left-width: 4px;
+  border-left-color: #8ec07c;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #689d6a 0.1%,  
+    #689d6a 87.5%, 
+    rgba(0,0,0,0) 88% 
+  );
+}
+
+#memory.warning:hover {
+  color: #ebebb2;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #d79921 24px,  
+    #d79921 88%, 
+    rgba(0,0,0,0) 88.5% 
+  );
+}
+#cpu.warning:hover {
+  color: #ebebb2;
+  border-left-width: 4px;
+  border-left-color: #d79921;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #d79921 0.1%,  
+    #d79921 87.5%, 
+    rgba(0,0,0,0) 88% 
+  );
+}
+
+#memory.critical:hover {
+  color: #ebdbb2;
+  background: linear-gradient(
+    110deg, 
+    rgba(0,0,0,0) 23px, 
+    #cc241d 24px,  
+    #cc241d 88%, 
+    rgba(0,0,0,0) 88.5% 
+  );
+}
+#cpu.critical:hover {
+  color: #ebdbb2;
+  border-left-width: 4px;
+  border-left-color: #cc241d;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #cc241d 0.1%,  
+    #cc241d 87.5%, 
+    rgba(0,0,0,0) 88% 
+  );
+}
+
+/* stuff */
+
+#custom-power,
+#tray {
+  margin-left: -8px;
+}
+
+#tray menuitem {
+  background-color: #282828;
+  margin: 3px;
+  color: #d8cab8;
+  border-radius: 4px;
+  border-style: solid;
+  border-color: #282828;
+}
+#tray menuitem:hover {
+  background-color: #282828;
+  color: #ac82e9;
+  font-weight: bold;
+}
+
+#workspaces {
+  padding-right: 1em;
+}
+
+#custom-power {
+  padding-left: 3em;
+}
+
+#workspaces button {
+  transition-duration: 120ms;
+  all: initial;
+  min-width: 0;
+  color: #ebdbb2;
+  margin-right: 0.2cm;
+  margin-left: 0.2cm;
+}
+
+#workspaces button:hover {
+  transition-duration: 120ms;
+  color: #689d6a;
+}
+#workspaces button.focused {
+  color: #8ec07c;
+}
+#workspaces button.active {
+  color: #8ec07c;
+}
+#workspaces button.urgent {
+  color: #282828;
+  background-color: #fabd2f;
+  border-radius: 16px;
+  padding: 0px 8px;
+}
+
+#battery {
+  background-color: #222222;
+  color: #1d2021;
+}
+#battery.warning,
+#battery.critical,
+#battery.urgent {
+  color: #1d2021;
+  background-color: #fc4649;
+}

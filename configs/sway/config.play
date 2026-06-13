@@ -1,0 +1,11 @@
+include ~/.config/sway/common_config
+
+# BACKGROUND
+# add your gay little wallpaper here! syntax is usually output * bg ~/Pictures/wallpapers/wallpaper.png fill
+
+#                       border  bg        text      ind       child border
+client.focused          #ebdbb2 #282828 #ebdbb2 #ebdbb2 #ebdbb2
+client.focused_inactive #689d6a #282828 #ebdbb2 #689d6a #689d6a
+client.unfocused        #689d6a #282828 #ebdbb2 #689d6a #689d6a
+client.urgent           #fabd2f #282828 #ebdbb2 #fabd2f #fabd2f
+client.placeholder      #689d6a #282828 #ebdbb2 #689d6a #689d6a
