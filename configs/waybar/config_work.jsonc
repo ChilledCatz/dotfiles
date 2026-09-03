@@ -8,8 +8,7 @@
     "height": 30,
 	"spacing": -20,
     "modules-left": [
-	"cpu", 
-	"memory", 
+	"custom/obsidian-todos", 
 	"sway/workspaces"
     ],
     "modules-center": ["clock"],
@@ -29,6 +28,16 @@
         "format": "",
         "on-click": "pgrep wofi >/dev/null 2>&1 && killall wofi || wofi --show drun --location=top -y 16",
         "tooltip": false
+    },
+
+    "custom/obsidian-todos": {
+        "exec": "$HOME/.config/waybar/custom/get_obsidian_todos.py",
+        "on-click": "",
+        "format": "{}",
+        "tooltip": true,
+        "return-type": "json",
+        "icon-size": 42,
+        "interval": 10
     },
 
     "pulseaudio": {
@@ -86,7 +95,7 @@
 		"expand": true,
         "format": " {usage}%",
         "states": {
-		  "normal": 0,
+		 "normal": 0,
           "warning": 70,
           "critical": 90
           },
@@ -97,7 +106,7 @@
         "interval": 30,
         "format": " {}%",
         "states": {
-		  "normal": 0,
+		 "normal": 0,
           "warning": 70,
           "critical": 90
         },

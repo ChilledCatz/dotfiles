@@ -1,7 +1,22 @@
-/* --- GENERAL STYLES --- */
+/* --- general colors --- */
+
+@define-color base #282828;
+@define-color base-light #32302f;
+@define-color base-dark #1d2021;
+
+@define-color text #ebdbb2;
+@define-color text-light #fbf1c7;
+
+@define-color dark-red #cc241d;
+@define-color red #fb4934;
+@define-color dark-green #98971a;
+@define-color green #b8bb26;
+@define-color dark-yellow #d79921;
+@define-color yellow #fabd2f;
+@define-color dark-aqua #689d6a;
+@define-color aqua #8ec07c;
 
 * {
-  /* General taskbar font, I like maple mono ^-^*/
   font-family: Maple Mono;
   font-size: 14px;
   padding: 0px;
@@ -20,8 +35,8 @@
   background: linear-gradient(
     110deg,
     rgba(0,0,0,0) 0%,
-    #282828 0.1%,  
-    #282828 87.5%, 
+    @base 0.1%,  
+    @base 87.5%, 
     rgba(0,0,0,0) 88% 
   );
 }
@@ -36,8 +51,8 @@
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #282828 24px,  
-    #282828 99.5%, 
+    @base 24px,  
+    @base 99.5%, 
     rgba(0,0,0,0) 100% 
   );
 }
@@ -50,8 +65,8 @@
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #282828 24px,  
-    #282828 88%, 
+    @base 24px,  
+    @base 88%, 
     rgba(0,0,0,0) 88.5% 
   );
 }
@@ -60,7 +75,7 @@
 #clock {
   padding: 0.25em 2em;
   border-radius: 16px;
-  background-color: #282828;
+  background-color: @base;
 }
 
 #cpu,
@@ -74,13 +89,13 @@
 #workspaces,
 #custom-weather,
 #pulseaudio {
-  color: #ebdbb2;
+  color: @text;
   transition-duration: 120ms;
 }
 
 tooltip {
-  background-color: #32302f;
-  border-color: #ebdbb2;
+  background-color: @base-light;
+  border-color: @text;
 }
 
 tooltip label {
@@ -95,22 +110,22 @@ tooltip label {
 #custom-power:hover,
 #custom-weather:hover,
 #pulseaudio:hover {
-  color: #8ec07c;
+  color: @aqua;
   transition-duration: 120ms;
 }
 
 #clock:hover {
   padding: 0.25em 2.5em;
-  background-color: #1d2021;
+  background-color: @base-dark;
 }
 
 #custom-power:hover {
-  color: #fbf1c7;
+  color: @text-light;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #cc241d 24px,  
-    #cc241d 99.5%, 
+    @dark-red 24px,  
+    @dark-red 99.5%, 
     rgba(0,0,0,0) 100% 
   );
 }
@@ -118,12 +133,12 @@ tooltip label {
 /* power button */
 
 #custom-power {
-  color: #282828;
+  color: @base;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #fb4934 24px,  
-    #fb4934 99.5%, 
+    @red 24px,  
+    @red 99.5%, 
     rgba(0,0,0,0) 100% 
   );
 }
@@ -131,70 +146,64 @@ tooltip label {
 /* cpu/memory states */
 
 #memory.normal {
-  color: #282828;
+  color: @base;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #8ec07c 24px,  
-    #8ec07c 88%, 
+    @aqua 24px,  
+    @aqua 88%, 
     rgba(0,0,0,0) 88.5% 
   );
 }
 #cpu.normal {
-  color: #282828;
-  border-left-width: 4px;
-  border-left-color: #8ec07c;
+  color: @base;
   background: linear-gradient(
     110deg,
     rgba(0,0,0,0) 0%,
-    #8ec07c 0.1%,  
-    #8ec07c 87.5%, 
+    @aqua 0.1%,  
+    @aqua 87.5%, 
     rgba(0,0,0,0) 88% 
   );
 }
 
 #memory.warning {
-  color: #282828;
+  color: @base;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #fabd2f 24px,  
-    #fabd2f 88%, 
+    @yellow 24px,  
+    @yellow 88%, 
     rgba(0,0,0,0) 88.5% 
   );
 }
 #cpu.warning {
-  color: #282828;
-  border-left-width: 4px;
-  border-left-color: #d79921;
+  color: @base;
   background: linear-gradient(
     110deg,
     rgba(0,0,0,0) 0%,
-    #fabd2f 0.1%,  
-    #fabd2f 87.5%, 
+    @yellow 0.1%,  
+    @yellow 87.5%, 
     rgba(0,0,0,0) 88% 
   );
 }
 
 #memory.critical {
-  color: #282828;
+  color: @base;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #fb4934 24px,  
-    #fb4934 88%, 
+    @red 24px,  
+    @red 88%, 
     rgba(0,0,0,0) 88.5% 
   );
 }
 #cpu.critical {
-  color: #282828;
-  border-left-width: 4px;
-  border-left-color: #cc241d;
+  color: @base;
   background: linear-gradient(
     110deg,
     rgba(0,0,0,0) 0%,
-    #fb4934 0.1%,  
-    #fb4934 87.5%, 
+    @red 0.1%,  
+    @red 87.5%, 
     rgba(0,0,0,0) 88% 
   );
 }
@@ -202,70 +211,64 @@ tooltip label {
 /* cpu/memory hover states... yeah it's like that */
 
 #memory.normal:hover {
-  color: #ebdbb2;
+  color: @text;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #689d6a 24px,  
-    #689d6a 88%, 
+    @dark-aqua 24px,  
+    @dark-aqua 88%, 
     rgba(0,0,0,0) 88.5% 
   );
 }
 #cpu.normal:hover {
-  color: #ebdbb2;
-  border-left-width: 4px;
-  border-left-color: #8ec07c;
+  color: @text;
   background: linear-gradient(
     110deg,
     rgba(0,0,0,0) 0%,
-    #689d6a 0.1%,  
-    #689d6a 87.5%, 
+    @dark-aqua 0.1%,  
+    @dark-aqua 87.5%, 
     rgba(0,0,0,0) 88% 
   );
 }
 
 #memory.warning:hover {
-  color: #ebebb2;
+  color: @text;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #d79921 24px,  
-    #d79921 88%, 
+    @dark-yellow 24px,  
+    @dark-yellow 88%, 
     rgba(0,0,0,0) 88.5% 
   );
 }
 #cpu.warning:hover {
-  color: #ebebb2;
-  border-left-width: 4px;
-  border-left-color: #d79921;
+  color: @text;
   background: linear-gradient(
     110deg,
     rgba(0,0,0,0) 0%,
-    #d79921 0.1%,  
-    #d79921 87.5%, 
+    @dark-yellow 0.1%,  
+    @dark-yellow 87.5%, 
     rgba(0,0,0,0) 88% 
   );
 }
 
 #memory.critical:hover {
-  color: #ebdbb2;
+  color: @text;
   background: linear-gradient(
     110deg, 
     rgba(0,0,0,0) 23px, 
-    #cc241d 24px,  
-    #cc241d 88%, 
+    @dark-red 24px,  
+    @dark-red 88%, 
     rgba(0,0,0,0) 88.5% 
   );
 }
 #cpu.critical:hover {
-  color: #ebdbb2;
-  border-left-width: 4px;
-  border-left-color: #cc241d;
+  color: @text;
   background: linear-gradient(
     110deg,
     rgba(0,0,0,0) 0%,
-    #cc241d 0.1%,  
-    #cc241d 87.5%, 
+    @dark-red 0.1%,  
+    @dark-red 87.5%, 
     rgba(0,0,0,0) 88% 
   );
 }
@@ -278,16 +281,16 @@ tooltip label {
 }
 
 #tray menuitem {
-  background-color: #282828;
+  background-color: @base;
   margin: 3px;
-  color: #d8cab8;
+  color: @aqua;
   border-radius: 4px;
   border-style: solid;
-  border-color: #282828;
+  border-color: @base;
 }
 #tray menuitem:hover {
-  background-color: #282828;
-  color: #ac82e9;
+  background-color: @base;
+  color: @text-light;
   font-weight: bold;
 }
 
@@ -303,35 +306,35 @@ tooltip label {
   transition-duration: 120ms;
   all: initial;
   min-width: 0;
-  color: #ebdbb2;
+  color: @text;
   margin-right: 0.2cm;
   margin-left: 0.2cm;
 }
 
 #workspaces button:hover {
   transition-duration: 120ms;
-  color: #689d6a;
+  color: @dark-aqua;
 }
 #workspaces button.focused {
-  color: #8ec07c;
+  color: @aqua;
 }
 #workspaces button.active {
-  color: #8ec07c;
+  color: @aqua;
 }
 #workspaces button.urgent {
-  color: #282828;
-  background-color: #fabd2f;
+  color: @base;
+  background-color: @yellow;
   border-radius: 16px;
   padding: 0px 8px;
 }
 
 #battery {
-  background-color: #222222;
-  color: #1d2021;
+  background-color: @base;
+  color: @text;
 }
 #battery.warning,
 #battery.critical,
 #battery.urgent {
-  color: #1d2021;
-  background-color: #fc4649;
+  color: @text;
+  background-color: @red;
 }

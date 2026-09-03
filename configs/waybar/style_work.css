@@ -12,7 +12,18 @@
    linear gradient used to create angular backgrounds. 0.5% between color stops for anti-aliasing */
 
 /* first child of waybar left/right module sections */
-#cpu,
+#custom-obsidian-todos {
+  padding: 0.25em 2em;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  background: linear-gradient(
+    110deg,
+    rgba(0,0,0,0) 0%,
+    #282828 0.1%,
+    #282828 92%,
+    rgba(0,0,0,0) 92.5%
+  );
+}
 #custom-weather {
   padding: 0.25em 2em;
   border-top-left-radius: 16px;
@@ -21,8 +32,8 @@
     110deg,
     rgba(0,0,0,0) 0%,
     #282828 0.1%,  
-    #282828 87.5%, 
-    rgba(0,0,0,0) 88% 
+    #282828 87%, 
+    rgba(0,0,0,0) 87.5% 
   );
 }
 
@@ -63,8 +74,8 @@
   background-color: #282828;
 }
 
-#cpu,
-#memory,
+
+#custom-obsidian-todos,
 #network,
 #clock,
 #custom-menu,
@@ -89,8 +100,7 @@ tooltip label {
 
 /* hover styles */
 
-#cpu:hover,
-#memory:hover,
+#custom-obsidian-todos:hover,
 #clock:hover,
 #custom-power:hover,
 #custom-weather:hover,
@@ -128,149 +138,11 @@ tooltip label {
   );
 }
 
-/* cpu/memory states */
-
-#memory.normal {
-  color: #282828;
-  background: linear-gradient(
-    110deg, 
-    rgba(0,0,0,0) 23px, 
-    #83a598 24px,  
-    #83a598 88%, 
-    rgba(0,0,0,0) 88.5% 
-  );
-}
-#cpu.normal {
-  color: #282828;
-  border-left-width: 4px;
-  border-left-color: #83a598;
-  background: linear-gradient(
-    110deg,
-    rgba(0,0,0,0) 0%,
-    #83a598 0.1%,  
-    #83a598 87.5%, 
-    rgba(0,0,0,0) 88% 
-  );
-}
-
-#memory.warning {
-  color: #282828;
-  background: linear-gradient(
-    110deg, 
-    rgba(0,0,0,0) 23px, 
-    #fabd2f 24px,  
-    #fabd2f 88%, 
-    rgba(0,0,0,0) 88.5% 
-  );
-}
-#cpu.warning {
-  color: #282828;
-  border-left-width: 4px;
-  border-left-color: #d79921;
-  background: linear-gradient(
-    110deg,
-    rgba(0,0,0,0) 0%,
-    #fabd2f 0.1%,  
-    #fabd2f 87.5%, 
-    rgba(0,0,0,0) 88% 
-  );
-}
-
-#memory.critical {
-  color: #282828;
-  background: linear-gradient(
-    110deg, 
-    rgba(0,0,0,0) 23px, 
-    #fb4934 24px,  
-    #fb4934 88%, 
-    rgba(0,0,0,0) 88.5% 
-  );
-}
-#cpu.critical {
-  color: #282828;
-  border-left-width: 4px;
-  border-left-color: #cc241d;
-  background: linear-gradient(
-    110deg,
-    rgba(0,0,0,0) 0%,
-    #fb4934 0.1%,  
-    #fb4934 87.5%, 
-    rgba(0,0,0,0) 88% 
-  );
-}
-
-/* cpu/memory hover states... yeah it's like that */
-
-#memory.normal:hover {
-  color: #ebdbb2;
-  background: linear-gradient(
-    110deg, 
-    rgba(0,0,0,0) 23px, 
-    #458588 24px,  
-    #458588 88%, 
-    rgba(0,0,0,0) 88.5% 
-  );
-}
-#cpu.normal:hover {
-  color: #ebdbb2;
-  border-left-width: 4px;
-  border-left-color: #83a598;
-  background: linear-gradient(
-    110deg,
-    rgba(0,0,0,0) 0%,
-    #458588 0.1%,  
-    #458588 87.5%, 
-    rgba(0,0,0,0) 88% 
-  );
-}
-
-#memory.warning:hover {
-  color: #ebebb2;
-  background: linear-gradient(
-    110deg, 
-    rgba(0,0,0,0) 23px, 
-    #d79921 24px,  
-    #d79921 88%, 
-    rgba(0,0,0,0) 88.5% 
-  );
-}
-#cpu.warning:hover {
-  color: #ebebb2;
-  border-left-width: 4px;
-  border-left-color: #d79921;
-  background: linear-gradient(
-    110deg,
-    rgba(0,0,0,0) 0%,
-    #d79921 0.1%,  
-    #d79921 87.5%, 
-    rgba(0,0,0,0) 88% 
-  );
-}
-
-#memory.critical:hover {
-  color: #ebdbb2;
-  background: linear-gradient(
-    110deg, 
-    rgba(0,0,0,0) 23px, 
-    #cc241d 24px,  
-    #cc241d 88%, 
-    rgba(0,0,0,0) 88.5% 
-  );
-}
-#cpu.critical:hover {
-  color: #ebdbb2;
-  border-left-width: 4px;
-  border-left-color: #cc241d;
-  background: linear-gradient(
-    110deg,
-    rgba(0,0,0,0) 0%,
-    #cc241d 0.1%,  
-    #cc241d 87.5%, 
-    rgba(0,0,0,0) 88% 
-  );
-}
-
 /* stuff */
+
+#custom-obsidian-todos {
+  margin-right: -6px;
+}
 
 #custom-power,
 #tray {

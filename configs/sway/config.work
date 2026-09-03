@@ -1,5 +1,9 @@
 include ~/.config/sway/common_config
 
+bar {
+    swaybar_command waybar -c ~/.config/waybar/config_play.jsonc -s ~/.config/waybar/style_play.css
+}
+
 # BACKGROUND
 # add your gay little wallpaper here! syntax is usually output * bg ~/Pictures/wallpapers/wallpaper.png fill
 
